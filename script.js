@@ -29,4 +29,21 @@ async function fetchMyProfile() {
     }
 }
 
+async function fetchPublicAPI() {
+    try {
+        const response = await fetch("https://v2.jokeapi.dev/joke/Programming?type=single");
+        const data = await response.json();
+
+        if (!data.error) {
+            document.getElementById("publicApiData").innerText = `"${data.joke}"`;
+        } else {
+            document.getElementById("publicApiData").innerText = "Could not load joke.";
+        }
+    } catch (error) {
+        console.error("Error fetching public API:", error);
+        document.getElementById("publicApiData").innerText = "Failed to connect to Public API.";
+    }
+}
+
 fetchMyProfile();
+fetchPublicAPI();
